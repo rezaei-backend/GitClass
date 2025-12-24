@@ -170,7 +170,9 @@
                                 $label = $f['label'];
 
                                 $path = $request->{$field};
-                                $url = $path ? \Illuminate\Support\Facades\Storage::disk('public')->url($path) : null;
+                                // $url = $path ? \Illuminate\Support\Facades\Storage::disk('public')->url($path) : null;
+                                $url = $path ? asset('storage/' . $path) : null;
+
 
                                 $ext = $path ? strtolower(pathinfo($path, PATHINFO_EXTENSION)) : null;
                                 $isImage = $ext && in_array($ext, $imgExt, true);

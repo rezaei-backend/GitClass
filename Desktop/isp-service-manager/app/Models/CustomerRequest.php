@@ -3,12 +3,16 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CustomerRequest extends Model
 {
     protected $table = 'requests';
 
     protected $fillable = [
+        'csv_file_id',
+
         'phone',
         'mobile',
         'national_id',
@@ -16,19 +20,19 @@ class CustomerRequest extends Model
         'last_name',
         'father_name',
 
-        // تاریخ‌ها فعلاً شمسی و به صورت string ذخیره میشن
+        // Dates are stored as strings for now
         'birth_date',
         'visit_date',
 
-        // تصاویر
+        // Images
         'national_card_image',
         'bank_receipt_image',
         'current_panel_image',
 
-        // آدرس جدا
+        // Address
         'address_id',
 
-        // سایر فیلدها
+        // Other fields
         'plaque',
         'postal_code',
         'service_id',
@@ -38,7 +42,7 @@ class CustomerRequest extends Model
         'current_traffic_left_mb',
         'visit_period',
 
-        // سیستم/ادمین
+        // System/admin
         'submit_ip',
         'submit_user_agent',
         'status',
@@ -46,20 +50,26 @@ class CustomerRequest extends Model
     ];
 
     protected $casts = [
+        'csv_file_id' => 'integer',
         'is_seen' => 'boolean',
     ];
 
-    public function service()
+    public function csvFile(): BelongsTo
+    {
+        return $this->belongsTo(CsvFile::class, 'csv_file_id');
+    }
+
+    public function service(): BelongsTo
     {
         return $this->belongsTo(Service::class);
     }
 
-    public function logs()
+    public function logs(): HasMany
     {
         return $this->hasMany(AdminLog::class, 'request_id');
     }
 
-    public function address()
+    public function address(): BelongsTo
     {
         return $this->belongsTo(Address::class, 'address_id');
     }

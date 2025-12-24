@@ -8,6 +8,8 @@ use App\Http\Controllers\Panel\DashboardController;
 use App\Http\Controllers\Panel\RequestController as PanelRequestController;
 use App\Http\Controllers\Panel\ServiceController as PanelServiceController;
 use App\Http\Controllers\Panel\ServiceController;
+use App\Http\Controllers\Panel\VisitDayController;
+use App\Http\Controllers\Panel\ExcelController;
 
 /*
 |--------------------------------------------------------------------------
@@ -77,6 +79,18 @@ Route::prefix('panel')->name('panel.')->middleware(['auth'])->group(function () 
 
     // فعال/غیرفعال کردن
     Route::post('/services/{service}/toggle', [ServiceController::class, 'toggle'])->name('services.toggle');
+    // Route::get('/excel', [ExcelController::class, 'index'])->name('excel.index');
+    // Route::post('/excel/upload', [ExcelController::class, 'upload'])->name('excel.upload');
+
+    Route::get('/excel', [ExcelController::class, 'index'])->name('excel.index');
+    Route::post('/excel', [ExcelController::class, 'store'])->name('excel.store');
+    Route::post('/excel/{csvFile}/toggle', [ExcelController::class, 'toggle'])->name('excel.toggle');
+    Route::delete('/excel/{csvFile}', [ExcelController::class, 'destroy'])->name('excel.destroy');
+
+    Route::get('/visit-days', [VisitDayController::class, 'index'])->name('visit_days.index');
+    Route::post('/visit-days/toggle', [VisitDayController::class, 'toggle'])->name('visit_days.toggle');
+    Route::post('/visit-days', [VisitDayController::class, 'store'])->name('visit_days.store');
+    Route::delete('/visit-days/{visitDay}', [VisitDayController::class, 'destroy'])->name('visit_days.destroy');
 });
 
 
